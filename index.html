@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TikTok HD Tool</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f0f0f;
+      color: white;
+      display: flex;
+      height: 100vh;
+      align-items: center;
+      justify-content: center;
+    }
+    .box {
+      background: #1c1c1c;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #ff0050;
+      border: none;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h3>TikTok HD Tool</h3>
+  <input id="link" placeholder="Paste TikTok link">
+  <button onclick="go()">Get 1080p</button>
+</div>
+
+<script>
+function go() {
+  const link = document.getElementById("link").value;
+  if (!link) {
+    alert("TikTok link paste karo");
+    return;
+  }
+
+  // 🔴 YAHAN APNA WORKER URL PASTE KARNA HAI
+  window.location.href =
+    "https://crimson-leaf-1ef3tiktok-hd-api.tarawagnerp1ha2.workers.dev/" +
+    encodeURIComponent(link);
+}
+</script>
+
+</body>
+</html>
