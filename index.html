@@ -45,19 +45,22 @@
 
 <script>
 function go() {
-  const link = document.getElementById("link").value;
+  let link = document.getElementById("link").value.trim();
+
   if (!link) {
-    alert("TikTok link paste karo");
+    alert("Please paste a TikTok link!");
     return;
   }
 
-  // Use YOUR real Worker URL
-  window.location.href =
-    "https://crimson-leaf-1ef3tiktok-hd-api.tarawagnerp1ha2.workers.dev/?url=" +
-    encodeURIComponent(link);
-}
+  // Ensure proper URL encoding
+  const workerUrl = "https://crimson-leaf-1ef3tiktok-hd-api.tarawagnerp1ha2.workers.dev";
+  const finalUrl = workerUrl + "?url=" + encodeURIComponent(link);
 
+  // Redirect user to worker (which will redirect to HD page)
+  window.location.href = finalUrl;
+}
 </script>
+
 
 </body>
 </html>
